@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>祝咪咪生日快乐 💖</title>
+<style>
+  body {
+    background-color: #fff9f3;
+    font-family: "微软雅黑", sans-serif;
+    text-align: center;
+    padding: 30px;
+  }
+
+  h2 {
+    color: #e47c8c;
+    margin-bottom: 20px;
+  }
+
+  img {
+    width: 90%;
+    max-width: 750px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    transition: opacity 0.6s ease;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 16px;
+    background-color: #f4a7b9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #ec8da8;
+  }
+
+  audio {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- 封面区：点击播放音乐 -->
+<div id="cover" onclick="playMusic()">
+  <h1>祝咪咪生日快乐</h1>
+  <img src="cover.jpg" alt="咪咪的信" style="width:90%;max-width:500px;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.2);cursor:pointer;">
+  <p>点一下封面就能听到音乐啦 🎵</p >
+</div>
+
+<h2>💌 给咪咪的一封信 💌</h2>
+
+<!-- 图片展示 -->
+<img id="letterImage" src="guwen.jpg" alt="香咪生日快乐">
+
+<!-- 切换按钮 -->
+<br>
+<button onclick="toggleImage()">咪看不懂点我翻译</button>
+
+<!-- 背景音乐 -->
+<audio id="bgm" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function playMusic() {
+    const bgm = document.getElementById('bgm');
+    bgm.play().catch(()=>{});
+    document.querySelector('#cover p').innerText = "音乐播放中...💗";
+  }
+</script>
+<script>
+  let showingGuwen = true;
+  function toggleImage() {
+    const img = document.getElementById("letterImage");
+    const btn = document.querySelector("button");
+    if (showingGuwen) {
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = "baihua.jpg";
+        img.style.opacity = 1;
+      }, 400);
+      btn.innerText = "返回";
+    } else {
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = "guwen.jpg";
+        img.style.opacity = 1;
+      }, 400);
+      btn.innerText = "咪看不懂点我翻译";
+    }
+    showingGuwen = !showingGuwen;
+  }
+
+  // 自动播放音乐（兼容手机）
+  document.addEventListener('click', function() {
+    const bgm = document.getElementById('bgm');
+    bgm.play().catch(()=>{});
+  }, { once: true });
+</script>
+
+</body>
+</html>
